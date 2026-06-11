@@ -1,0 +1,138 @@
+MINI MANUAL DEL JUGADOR
+
+Juego: Travesía 4x4 – Médanos de Sechura
+Programación multimedia
+Junio 2026
+
+==================================================
+1. ¿CÓMO INICIAR EL JUEGO?
+==================================================
+
+1. Abre el archivo index.html con cualquier navegador moderno (Chrome, Edge o Firefox). No necesita internet ni instalación.
+
+2. En la pantalla de inicio presiona "JUGAR" para comenzar, o "Cómo jugar" para ver las instrucciones.
+
+==================================================
+2. CONTROLES
+==================================================
+
+Saltar (Nivel 1)
+PC: Tecla ESPACIO o Flecha Arriba
+Celular: Botón SALTAR
+
+--------------------------------------------------
+
+Soltar arena de las ruedas (Nivel 2 - Fase 1)
+PC: Clic en los botones o en las ruedas
+Celular: Tocar los botones o las ruedas
+
+--------------------------------------------------
+
+Colocar rampas (Nivel 2 - Fase 2)
+PC: Arrastrar con el mouse
+Celular: Arrastrar con el dedo
+
+--------------------------------------------------
+
+Acelerar (Nivel 2 - Fase 3)
+PC: Mantener clic en GAS o tecla ESPACIO
+Celular: Mantener presionado GAS
+
+--------------------------------------------------
+
+Pausar o Reanudar
+PC: Tecla ESC o botón de pausa
+Celular: Botón de pausa
+
+==================================================
+3. NIVEL 1 – TRAVESÍA POR LOS MÉDANOS
+==================================================
+
+- La camioneta avanza sola subiendo y bajando las dunas; cada vez va más rápido.
+
+- Salta para esquivar los obstáculos: roca, cactus y lagarto. Cada obstáculo esquivado otorga 15 puntos.
+
+- Vigila la barra de temperatura del motor. Si llega al 100%, perderás una vida.
+
+- Dispones de 3 vidas.
+
+- Después de un choque existe un breve período de invencibilidad temporal.
+
+- Para ganar debes sobrevivir durante 2 minutos con al menos una vida disponible.
+
+==================================================
+4. NIVEL 2 – CAMIONETA ATASCADA
+==================================================
+
+FASE 1
+Tiempo: 30 segundos
+
+- Toca las 4 ruedas cinco veces cada una para retirar la arena acumulada.
+
+--------------------------------------------------
+
+FASE 2
+Tiempo: 28 segundos
+
+- Arrastra cada rampa hasta la posición correcta debajo de la rueda correspondiente.
+
+--------------------------------------------------
+
+FASE 3
+Sin límite de tiempo
+
+- Mantén presionado el botón GAS hasta llenar la barra al 100%.
+
+- Si dejas de presionarlo, la barra comenzará a disminuir.
+
+--------------------------------------------------
+
+Intentos
+
+- Tienes 3 intentos en total.
+
+- Si el tiempo de una fase termina, perderás un intento y esa fase se reiniciará.
+
+==================================================
+5. INFORMACIÓN EN PANTALLA (HUD)
+==================================================
+
+Durante la partida se muestran:
+
+- Nivel actual
+- Puntaje o fase actual
+- Tiempo restante
+- Vidas o intentos disponibles
+- Botón de pausa
+
+En el Nivel 1 también aparece la temperatura del motor con tres estados:
+
+- Normal
+- Caliente
+- Peligro
+
+==================================================
+6. CONSEJOS
+==================================================
+
+- Salta un poco antes de llegar a los obstáculos, especialmente cuando la velocidad aumenta.
+
+- En la fase del gas es mejor mantener una presión constante que hacerlo rápidamente.
+
+- Observa siempre la temperatura del motor para evitar perder vidas innecesariamente.
+
+==================================================
+7. APRENDE MIENTRAS JUEGAS
+==================================================
+
+Al finalizar cada nivel aparece un dato curioso relacionado con los Médanos de Sechura, incluyendo información sobre:
+
+- El desierto de Sechura.
+- Las dunas de gran altura.
+- El zorro de Sechura.
+- Características geográficas y naturales de la región.
+
+==================================================
+
+Mini Manual del Jugador
+Travesía 4x4 – Médanos de Sechura

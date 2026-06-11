@@ -1,0 +1,93 @@
+GLOSARIO DE TÉRMINOS
+
+Proyecto: Travesía 4x4 – Médanos de Sechura
+Asignatura: Programación Multimedia
+Fecha: Junio 2026
+
+==================================================
+TÉRMINOS DE TECNOLOGÍA WEB
+==================================================
+
+HTML5
+Lenguaje de marcado que define la estructura de la página: pantallas, botones, HUD y el elemento canvas donde se dibuja el juego.
+
+CSS3
+Lenguaje de hojas de estilo que da la presentación: colores, gradientes, tipografías, animaciones de los botones y diseño responsive. En este proyecto está en el archivo css/estilos.css.
+
+JavaScript (Vanilla)
+Lenguaje de programación que ejecuta la lógica del juego en el navegador. "Vanilla" significa que se usa JavaScript puro, sin librerías ni frameworks externos. Está en js/juego.js.
+
+Canvas API
+Interfaz de HTML5 que permite dibujar gráficos 2D por código (formas, gradientes, texto). Todo el escenario del juego (dunas, camioneta y obstáculos) se dibuja frame a frame sobre un canvas de 800x400 píxeles.
+
+DOM (Document Object Model)
+Representación en memoria de la página HTML. El juego lo usa para actualizar el HUD (vidas, puntaje, tiempo) y mostrar u ocultar pantallas.
+
+Evento
+Acción que el navegador detecta y a la que el código puede responder: keydown (tecla), mousedown (clic), touchstart (toque en pantalla), entre otros.
+
+requestAnimationFrame
+Función del navegador que solicita ejecutar el dibujo del siguiente frame, normalmente 60 veces por segundo. Es el motor principal del bucle del juego.
+
+Responsive
+Diseño que se adapta al tamaño de la pantalla. El juego funciona tanto en computadoras como en celulares gracias a media queries y eventos táctiles.
+
+==================================================
+TÉRMINOS DE DESARROLLO DE VIDEOJUEGOS
+==================================================
+
+Game Loop (Bucle del Juego)
+Ciclo que se repite cada frame: actualizar el estado del juego y luego dibujar la escena. En el código son las funciones loop1() y loop2().
+
+Runner
+Género de juego donde el personaje avanza automáticamente y el jugador solo controla acciones específicas, como saltar. Es la mecánica principal del Nivel 1.
+
+HUD (Heads-Up Display)
+Información mostrada sobre el juego: vidas, puntaje, tiempo, fase y temperatura del motor.
+
+Sprite
+Figura o imagen que representa un objeto dentro del juego. Aquí la camioneta es un sprite dibujado mediante Canvas y los obstáculos se representan con emojis.
+
+Colisión AABB
+Método de detección de choques usando rectángulos alineados a los ejes. Si los rectángulos del vehículo y del obstáculo se superponen, el jugador pierde una vida.
+
+Coordenadas de Mundo y Coordenadas de Pantalla
+Las coordenadas de mundo representan la posición real de un objeto dentro del nivel; las coordenadas de pantalla indican dónde se muestra en el canvas. Esta separación permitió corregir la alineación de los obstáculos.
+
+Scroll Lateral (Side Scrolling)
+Técnica donde el escenario se desplaza horizontalmente para simular el avance del personaje.
+
+Parallax
+Efecto visual de profundidad donde los elementos del fondo se mueven más lentamente que los elementos cercanos.
+
+Invencibilidad Temporal (I-Frames)
+Periodo corto después de recibir daño durante el cual el jugador no puede volver a ser golpeado.
+
+Terreno Procedural
+Terreno generado mediante código en lugar de ser dibujado manualmente. Las dunas se crean utilizando funciones matemáticas.
+
+Drag and Drop (Arrastrar y Soltar)
+Interacción utilizada en la Fase 2 del Nivel 2, donde el jugador arrastra las rampas hasta la posición correcta.
+
+==================================================
+TÉRMINOS DE LA TEMÁTICA
+==================================================
+
+Médanos de Sechura
+Desierto ubicado en la región Piura, considerado uno de los más extensos de Sudamérica y conocido por sus grandes dunas.
+
+Duna o Médano
+Acumulación de arena en forma de colina producida por la acción del viento.
+
+Zorro de Sechura (Lycalopex sechurae)
+Especie de zorro propia del desierto de Sechura, mencionada en los datos curiosos del juego.
+
+4x4
+Vehículo con tracción en las cuatro ruedas, diseñado para desplazarse por terrenos difíciles como arena, barro o rocas.
+
+==================================================
+
+Glosario de términos
+Travesía 4x4 – Médanos de Sechura
+Tecnología y Desarrollo Web
+2026

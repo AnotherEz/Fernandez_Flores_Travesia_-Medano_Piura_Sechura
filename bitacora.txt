@@ -1,0 +1,96 @@
+BITÁCORA DE DESARROLLO
+
+Proyecto: Travesía 4x4 – Médanos de Sechura
+Asignatura: Programación Multimedia
+Estudiante: Fernandez Flores Edinson Eduardo
+Fecha: Junio 2026
+
+==================================================
+1. OBJETIVO DE LA BITÁCORA
+==================================================
+
+Registrar de manera cronológica las actividades realizadas durante el desarrollo del juego, los problemas que se presentaron y cómo se resolvieron. Sirve como evidencia del proceso de trabajo y no solo del resultado final.
+
+==================================================
+2. REGISTRO DE ACTIVIDADES
+==================================================
+
+Etapa: Diseño
+
+Elección de la temática: los Médanos de Sechura de Piura, para que el juego tenga un valor educativo regional. Se definieron 2 niveles: un runner de saltos (Nivel 1) y un minijuego de rescate de la camioneta atascada (Nivel 2). Bocetos en papel de las pantallas: inicio, instrucciones, juego y resultado.
+
+--------------------------------------------------
+
+Etapa: Desarrollo
+
+Primera versión del Nivel 1 con Canvas API: cielo con gradiente, sol, nubes y un terreno generado con funciones seno. La camioneta se dibuja con primitivas del canvas y se inclina según la pendiente de la duna.
+
+--------------------------------------------------
+
+Etapa: Desarrollo
+
+Se agregó el salto con física simple (gravedad y velocidad vertical), los obstáculos, el sistema de 3 vidas con invencibilidad temporal, la barra de temperatura del motor y el cronómetro de 2 minutos. Se programó el Nivel 2 con sus 3 fases.
+
+--------------------------------------------------
+
+Etapa: Pruebas
+
+Pruebas en Chrome y en celular. Se detectó que en pantallas táctiles los botones disparaban doble evento; se corrigió con preventDefault() en los eventos touch.
+
+--------------------------------------------------
+
+Etapa: Corrección
+
+Problema 1: obstáculos desalineados.
+
+Los obstáculos se movían por su posición en pantalla y la altura se recalculaba aparte, provocando errores visuales.
+
+Solución:
+
+Cada obstáculo guarda una posición fija en coordenadas de mundo (worldX) y su posición en pantalla se calcula usando el desplazamiento del escenario.
+
+--------------------------------------------------
+
+Etapa: Corrección
+
+Problema 2: dunas muy irregulares y estrechas.
+
+El terreno utilizaba frecuencias demasiado altas, generando movimientos bruscos del vehículo.
+
+Solución:
+
+Se ajustaron las frecuencias y amplitudes para obtener dunas más amplias y suaves.
+
+--------------------------------------------------
+
+Etapa: Mejoras
+
+Se añadió separación mínima entre obstáculos, bonificación por esquivar obstáculos y mejoras visuales en el Nivel 2.
+
+--------------------------------------------------
+
+Etapa: Entrega
+
+Separación del proyecto en index.html, css/estilos.css y js/juego.js. Elaboración de documentación, glosario, manual de usuario y pruebas finales.
+
+==================================================
+3. DIFICULTADES PRINCIPALES Y LECCIONES APRENDIDAS
+==================================================
+
+a) Coordenadas de mundo vs. coordenadas de pantalla.
+
+Los objetos deben existir en coordenadas de mundo y luego transformarse a coordenadas de pantalla para evitar errores acumulativos.
+
+b) Relación entre el terreno y el tamaño del personaje.
+
+Las dimensiones del terreno deben ser proporcionales al tamaño del vehículo para mantener una jugabilidad justa.
+
+c) Eventos táctiles.
+
+Es necesario controlar adecuadamente los eventos táctiles para evitar acciones duplicadas.
+
+d) Separación de responsabilidades.
+
+Dividir HTML, CSS y JavaScript facilita el mantenimiento y la corrección del código.
+
+
