@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Glosario de Términos – Travesía 4x4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#103a2a;padding:30px 14px;display:flex;justify-content:center}
+.doc{max-width:840px;width:100%;background:#fdfcf7;border-radius:14px;padding:34px 38px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+h1{font-size:1.5rem;color:#145a32;margin-bottom:4px}
+.meta{font-size:.85rem;color:#666;margin-bottom:16px}
+h2{font-size:1rem;color:#fff;background:#27ae60;display:inline-block;padding:3px 14px;border-radius:4px;margin:18px 0 10px}
+dl{margin-bottom:6px}
+dt{font-weight:bold;color:#145a32;margin-top:11px;font-size:.95rem}
+dd{margin-left:16px;font-size:.9rem;color:#333;line-height:1.55;border-left:3px solid #cde8d6;padding-left:10px;margin-top:2px}
+footer{margin-top:24px;border-top:1px solid #e2e2e2;padding-top:10px;font-size:.78rem;color:#999;text-align:center}
+@media(max-width:600px){.doc{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>📖 Glosario de Términos</h1>
+<div class="meta">Proyecto: Travesía 4x4 – Médanos de Sechura · Tecnología y Desarrollo Web · Junio 2026</div>
+
+<h2>Términos de tecnología web</h2>
+<dl>
+<dt>HTML5</dt>
+<dd>Lenguaje de marcado que define la estructura de la página: pantallas, botones, HUD y el elemento &lt;canvas&gt; donde se dibuja el juego.</dd>
+<dt>CSS3</dt>
+<dd>Lenguaje de hojas de estilo que da la presentación: colores, gradientes, tipografías, animaciones de los botones y diseño responsive. En este proyecto está en el archivo css/estilos.css.</dd>
+<dt>JavaScript (vanilla)</dt>
+<dd>Lenguaje de programación que ejecuta la lógica del juego en el navegador. "Vanilla" significa que se usa JavaScript puro, sin librerías ni frameworks externos. Está en js/juego.js.</dd>
+<dt>Canvas API</dt>
+<dd>Interfaz de HTML5 que permite dibujar gráficos 2D por código (formas, gradientes, texto). Todo el escenario del juego (dunas, camioneta, obstáculos) se dibuja frame a frame sobre un &lt;canvas&gt; de 800×400 píxeles.</dd>
+<dt>DOM (Document Object Model)</dt>
+<dd>Representación en memoria de la página HTML. El juego lo usa para actualizar el HUD (vidas, puntaje, tiempo) y mostrar u ocultar pantallas.</dd>
+<dt>Evento</dt>
+<dd>Acción que el navegador detecta y a la que el código puede responder: keydown (tecla), mousedown (clic), touchstart (toque en pantalla), etc.</dd>
+<dt>requestAnimationFrame</dt>
+<dd>Función del navegador que pide ejecutar el dibujo del siguiente frame, normalmente 60 veces por segundo. Es el "motor" del bucle del juego.</dd>
+<dt>Responsive</dt>
+<dd>Diseño que se adapta al tamaño de la pantalla. El juego funciona tanto en PC como en celulares gracias a media queries y eventos táctiles.</dd>
+</dl>
+
+<h2>Términos de desarrollo de videojuegos</h2>
+<dl>
+<dt>Game loop (bucle del juego)</dt>
+<dd>Ciclo que se repite cada frame: actualizar el estado (posiciones, colisiones, tiempo) y luego dibujar la escena. En el código son las funciones loop1() y loop2().</dd>
+<dt>Runner</dt>
+<dd>Género de juego donde el personaje avanza automáticamente y el jugador solo controla acciones puntuales, como saltar. Es la mecánica del Nivel 1.</dd>
+<dt>HUD (Heads-Up Display)</dt>
+<dd>Información que se muestra sobre el juego: vidas (❤️), puntaje (⭐), tiempo (⏱), fase y temperatura del motor.</dd>
+<dt>Sprite</dt>
+<dd>Figura o imagen que representa un objeto del juego. Aquí la camioneta es un sprite dibujado con primitivas del canvas y los obstáculos son emojis.</dd>
+<dt>Colisión AABB</dt>
+<dd>Detección de choques usando rectángulos alineados a los ejes (Axis-Aligned Bounding Box). Si el rectángulo del carro y el del obstáculo se superponen, se pierde una vida. Se usa un margen de tolerancia de 9 px para que sea más justo.</dd>
+<dt>Coordenadas de mundo vs. de pantalla</dt>
+<dd>Las coordenadas de mundo son la posición "real" de un objeto en el nivel completo; las de pantalla son donde se ve en el canvas. En el Nivel 1 los obstáculos guardan su worldX fijo y la pantalla es una ventana que se desplaza (scroll). Esta fue la corrección clave para alinear los obstáculos con las dunas.</dd>
+<dt>Scroll lateral (side-scrolling)</dt>
+<dd>Técnica donde el escenario se desplaza horizontalmente para simular el avance del personaje, que en realidad se mantiene casi fijo en pantalla.</dd>
+<dt>Parallax</dt>
+<dd>Efecto de profundidad donde las capas lejanas (dunas de fondo, nubes) se mueven más lento que las cercanas.</dd>
+<dt>Invencibilidad temporal (i-frames)</dt>
+<dd>Periodo corto después de recibir daño (aquí ~110 frames) en el que el jugador no puede volver a ser golpeado; el carro parpadea para indicarlo.</dd>
+<dt>Terreno procedural</dt>
+<dd>Terreno generado por código en lugar de dibujado a mano. Las dunas se crean sumando tres ondas seno con fases aleatorias, así cada partida es distinta.</dd>
+<dt>Drag and drop (arrastrar y soltar)</dt>
+<dd>Interacción de la Fase 2 del Nivel 2: el jugador arrastra cada rampa con el mouse o el dedo y la suelta sobre el círculo punteado de su rueda.</dd>
+</dl>
+
+<h2>Términos de la temática</h2>
+<dl>
+<dt>Médanos de Sechura</dt>
+<dd>Desierto de arena ubicado en la región Piura, considerado el más grande de Sudamérica, con dunas que alcanzan los 100 metros de altura.</dd>
+<dt>Duna / médano</dt>
+<dd>Acumulación de arena en forma de colina que el viento moldea y desplaza.</dd>
+<dt>Zorro de Sechura (Lycalopex sechurae)</dt>
+<dd>Especie de zorro pequeño propio del desierto de Sechura, mencionado en los datos curiosos del juego.</dd>
+<dt>4x4</dt>
+<dd>Vehículo con tracción en las cuatro ruedas, usado para recorrer terrenos difíciles como los médanos.</dd>
+</dl>
+
+<footer>Glosario de términos · Travesía 4x4 – Médanos de Sechura · 2026</footer>
+</div>
+</body>
+</html>

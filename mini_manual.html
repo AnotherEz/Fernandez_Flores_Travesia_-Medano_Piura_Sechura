@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mini Manual del Jugador – Travesía 4x4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(160deg,#1a4f80,#b06018);padding:30px 14px;display:flex;justify-content:center;min-height:100vh}
+.doc{max-width:840px;width:100%;background:#fffdf6;border-radius:14px;padding:34px 38px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+h1{font-size:1.55rem;color:#7a4a08}
+.meta{font-size:.85rem;color:#777;margin:4px 0 18px}
+h2{font-size:1.05rem;color:#fff;background:#c0392b;display:inline-block;padding:4px 16px;border-radius:20px;margin:20px 0 10px}
+p,li{font-size:.92rem;line-height:1.6;color:#333}
+ol,ul{margin-left:24px;margin-bottom:8px}
+.kbd{display:inline-block;background:#2c3e50;color:#fff;border-radius:5px;padding:1px 9px;font-family:monospace;font-size:.85rem;box-shadow:0 2px 0 #111}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+th{background:#f2e3c0;border:1px solid #d8c08a;padding:7px;text-align:left;color:#6b4a08}
+td{border:1px solid #e2d4ae;padding:7px;vertical-align:top}
+.tip{background:#e6f4ff;border-left:4px solid #1a6fa8;border-radius:6px;padding:9px 13px;font-size:.87rem;color:#0d4a7a;margin:10px 0}
+.warn{background:#fdeeec;border-left:4px solid #c0392b;border-radius:6px;padding:9px 13px;font-size:.87rem;color:#7b1e12;margin:10px 0}
+footer{margin-top:24px;border-top:1px solid #e2e2e2;padding-top:10px;font-size:.78rem;color:#999;text-align:center}
+@media(max-width:600px){.doc{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>🎮 Mini Manual del Jugador</h1>
+<div class="meta">Juego: Travesía 4x4 – Médanos de Sechura · Tecnología y Desarrollo Web · Junio 2026</div>
+
+<h2>1. ¿Cómo iniciar el juego?</h2>
+<ol>
+  <li>Abre el archivo <strong>index.html</strong> con cualquier navegador moderno (Chrome, Edge o Firefox). No necesita internet ni instalación.</li>
+  <li>En la pantalla de inicio presiona <strong>▶ JUGAR</strong> para comenzar, o <strong>ℹ️ Cómo jugar</strong> para ver las instrucciones.</li>
+</ol>
+
+<h2>2. Controles</h2>
+<table>
+<tr><th>Acción</th><th>En PC</th><th>En celular / tablet</th></tr>
+<tr><td>Saltar (Nivel 1)</td><td><span class="kbd">ESPACIO</span> o <span class="kbd">↑</span></td><td>Botón <strong>⬆ SALTAR</strong></td></tr>
+<tr><td>Soltar arena de las ruedas (Nivel 2, fase 1)</td><td>Clic en los botones 🔧 o en las ruedas</td><td>Tocar los botones 🔧 o las ruedas</td></tr>
+<tr><td>Colocar rampas (Nivel 2, fase 2)</td><td>Arrastrar con el mouse</td><td>Arrastrar con el dedo</td></tr>
+<tr><td>Acelerar (Nivel 2, fase 3)</td><td>Mantener clic en ⛽ o <span class="kbd">ESPACIO</span></td><td>Mantener presionado ⛽</td></tr>
+<tr><td>Pausar / reanudar</td><td><span class="kbd">ESC</span> o botón ⏸</td><td>Botón ⏸</td></tr>
+</table>
+
+<h2>3. Nivel 1 – Travesía por los Médanos</h2>
+<ul>
+  <li>La camioneta avanza sola subiendo y bajando las dunas; cada vez va más rápido.</li>
+  <li>Salta para esquivar los obstáculos: 🪨 roca, 🌵 cactus y 🦎 lagarto. Cada obstáculo esquivado te da <strong>+15 puntos</strong>.</li>
+  <li>Vigila la barra 🌡️ <strong>Motor</strong>: sube sola por el calor del desierto. Si llega al 100% pierdes una vida (y el motor se enfría).</li>
+  <li>Tienes <strong>3 vidas ❤️</strong>. Si chocas, parpadeas unos segundos y eres invencible mientras tanto.</li>
+  <li><strong>Para ganar:</strong> sobrevive los <strong>2 minutos</strong> con al menos 1 vida. La barra superior muestra el avance del tiempo.</li>
+</ul>
+
+<h2>4. Nivel 2 – ¡Camioneta Atascada! (3 fases)</h2>
+<ol>
+  <li><strong>Fase 1 (30 s):</strong> toca las 4 ruedas, 5 veces cada una, para soltar la arena. El anillo amarillo muestra tu progreso en cada rueda.</li>
+  <li><strong>Fase 2 (28 s):</strong> arrastra cada rampa 🔀 hasta el círculo punteado de su rueda. Cuando está bien colocada se pone verde y dice "OK".</li>
+  <li><strong>Fase 3 (sin tiempo):</strong> mantén presionado <strong>⛽ GAS</strong> hasta llenar la barra al 100%. ¡Si sueltas, la barra empieza a bajar!</li>
+</ol>
+<p>Tienes <strong>3 intentos 🔄</strong> en total. Si se acaba el tiempo de una fase, pierdes un intento y esa fase se reinicia (lo ya logrado en fases anteriores se conserva).</p>
+
+<h2>5. Pantalla de información (HUD)</h2>
+<ul>
+  <li><strong>Nivel</strong> actual (izquierda) · <strong>⭐ Puntaje</strong> o <strong>🚧 Fase</strong> · <strong>⏱ Tiempo</strong> · <strong>❤️ Vidas</strong> o <strong>🔄 Intentos</strong> · botón ⏸ de pausa.</li>
+  <li>En el Nivel 1 también verás la barra de temperatura del motor con tres estados: <strong>Normal</strong> (verde), <strong>Caliente</strong> (naranja) y <strong>¡Peligro!</strong> (rojo).</li>
+</ul>
+
+<div class="tip">💡 <strong>Consejos:</strong> salta un poco antes de llegar al obstáculo, sobre todo cuando la velocidad aumenta. En la fase del gas no te desesperes: lo importante es no soltar el botón.</div>
+<div class="warn">⚠️ Si el motor está en rojo y echa humo, prepárate: ¡está a punto de fundirse y te costará una vida!</div>
+
+<h2>6. Aprende mientras juegas</h2>
+<p>Al terminar cada nivel (ganes o pierdas) aparece un <strong>dato curioso</strong> sobre los Médanos de Sechura: su tamaño, sus dunas de 100 metros, el zorro de Sechura y más. ¡Intenta verlos todos!</p>
+
+<footer>Mini manual del jugador · Travesía 4x4 – Médanos de Sechura · 2026</footer>
+</div>
+</body>
+</html>

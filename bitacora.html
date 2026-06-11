@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Bitácora de Desarrollo – Travesía 4x4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#f5efdf;color:#2b2418;line-height:1.65;padding:36px 16px}
+.doc{max-width:840px;margin:0 auto;background:#fffdf6;border:1px solid #d8c9a3;box-shadow:0 4px 18px rgba(90,60,10,.12);padding:42px 48px}
+header{border-bottom:3px double #a8721e;padding-bottom:14px;margin-bottom:24px}
+h1{font-size:1.7rem;color:#7a4a08}
+.meta{font-size:.88rem;color:#6b5d40;margin-top:6px}
+h2{font-size:1.05rem;color:#fff;background:#a8721e;display:inline-block;padding:3px 14px;border-radius:3px;margin:26px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0 4px}
+th{background:#efe3c2;border:1px solid #cdb98a;padding:7px 9px;text-align:left;color:#5c4408}
+td{border:1px solid #d8c9a3;padding:7px 9px;vertical-align:top}
+tr:nth-child(even) td{background:#faf6ea}
+.fecha{white-space:nowrap;font-weight:bold;color:#7a4a08}
+.tag{display:inline-block;font-family:sans-serif;font-size:.68rem;padding:1px 8px;border-radius:10px;color:#fff;margin-right:4px}
+.t-dev{background:#1a6fa8}.t-fix{background:#c0392b}.t-doc{background:#27ae60}.t-test{background:#8e44ad}
+p{margin-bottom:8px;font-size:.93rem}
+footer{margin-top:30px;border-top:1px solid #d8c9a3;padding-top:10px;font-size:.8rem;color:#8a7a58;text-align:center}
+@media(max-width:600px){.doc{padding:24px 16px}}
+</style>
+</head>
+<body>
+<div class="doc">
+<header>
+  <h1>📔 Bitácora de Desarrollo</h1>
+  <div class="meta">
+    Proyecto: <strong>Travesía 4x4 – Médanos de Sechura</strong><br>
+    Asignatura: Tecnología y Desarrollo Web · Semestre 2026-I<br>
+    Estudiante: [Tu nombre completo] · Junio 2026
+  </div>
+</header>
+
+<h2>1. Objetivo de la bitácora</h2>
+<p>Registrar de manera cronológica las actividades realizadas durante el desarrollo del juego, los problemas que se presentaron y cómo se resolvieron. Sirve como evidencia del proceso de trabajo y no solo del resultado final.</p>
+
+<h2>2. Registro de actividades</h2>
+<table>
+<tr><th style="width:110px">Fecha</th><th style="width:90px">Etapa</th><th>Actividad realizada / Observaciones</th></tr>
+<tr>
+  <td class="fecha">Semana 1</td>
+  <td><span class="tag t-dev">Diseño</span></td>
+  <td>Elección de la temática: los Médanos de Sechura de Piura, para que el juego tenga un valor educativo regional. Se definieron 2 niveles: un runner de saltos (Nivel 1) y un minijuego de rescate de la camioneta atascada (Nivel 2). Bocetos en papel de las pantallas: inicio, instrucciones, juego y resultado.</td>
+</tr>
+<tr>
+  <td class="fecha">Semana 1</td>
+  <td><span class="tag t-dev">Desarrollo</span></td>
+  <td>Primera versión del Nivel 1 con Canvas API: cielo con gradiente, sol, nubes y un terreno generado con funciones seno. La camioneta se dibuja con primitivas del canvas (rectángulos redondeados y círculos) y se inclina según la pendiente de la duna.</td>
+</tr>
+<tr>
+  <td class="fecha">Semana 2</td>
+  <td><span class="tag t-dev">Desarrollo</span></td>
+  <td>Se agregó el salto con física simple (gravedad y velocidad vertical), los 3 obstáculos con emojis (🪨 🌵 🦎), el sistema de 3 vidas con invencibilidad temporal, la barra de temperatura del motor y el cronómetro de 2 minutos. Se programó el Nivel 2 con sus 3 fases (toques en ruedas, arrastrar rampas y barra de gas).</td>
+</tr>
+<tr>
+  <td class="fecha">Semana 2</td>
+  <td><span class="tag t-test">Pruebas</span></td>
+  <td>Pruebas en Chrome y en celular. Se detectó que en pantallas táctiles los botones disparaban doble evento; se corrigió con <em>preventDefault()</em> en los eventos touch.</td>
+</tr>
+<tr>
+  <td class="fecha">Semana 3</td>
+  <td><span class="tag t-fix">Corrección</span></td>
+  <td><strong>Problema 1: obstáculos desalineados.</strong> Los obstáculos se movían por su posición en pantalla (restando la velocidad cada frame) y la altura se recalculaba aparte, por lo que al acumularse errores de redondeo los obstáculos flotaban o se hundían en la arena. <strong>Solución:</strong> ahora cada obstáculo guarda una posición fija en coordenadas de mundo (worldX) y su posición en pantalla se calcula como worldX − scroll. Además se dibujan con <em>textBaseline='bottom'</em> anclados a la altura del terreno en el centro del obstáculo, con una sombra elíptica para que se vean "asentados" en la duna.</td>
+</tr>
+<tr>
+  <td class="fecha">Semana 3</td>
+  <td><span class="tag t-fix">Corrección</span></td>
+  <td><strong>Problema 2: dunas muy irregulares y estrechas.</strong> El terreno usaba una onda de frecuencia 0.085 (periodo ≈ 74 px), más angosta que la camioneta (90 px), lo que hacía que el carro "vibrara" y se sintiera injusto. <strong>Solución:</strong> se bajaron las frecuencias a 0.0055 / 0.012 / 0.026, de modo que la onda más corta mide ≈ 224 px y las dunas se ven anchas y suaves. También se redujo la amplitud de la rugosidad.</td>
+</tr>
+<tr>
+  <td class="fecha">Semana 3</td>
+  <td><span class="tag t-fix">Mejoras</span></td>
+  <td>Nivel 1: separación mínima entre obstáculos (para que siempre dé tiempo de aterrizar y volver a saltar) y bonus de +15 puntos por obstáculo esquivado. Nivel 2: se corrigió que la pausa no detenía la barra de gas, se separó la fase y el tiempo en el HUD, se agregó una barra de tiempo visible en el canvas (fases 1 y 2) y las ruedas ahora giran durante el escape.</td>
+</tr>
+<tr>
+  <td class="fecha">Semana 4</td>
+  <td><span class="tag t-doc">Entrega</span></td>
+  <td>Separación del código en tres archivos como indicó el profesor: <em>index.html</em> (estructura), <em>css/estilos.css</em> (presentación) y <em>js/juego.js</em> (lógica). Redacción de la documentación: descripción del juego, esta bitácora, diagrama de contexto, glosario de términos y mini manual del jugador. Pruebas finales en PC y celular.</td>
+</tr>
+</table>
+
+<h2>3. Dificultades principales y lecciones aprendidas</h2>
+<p><strong>a) Coordenadas de mundo vs. coordenadas de pantalla.</strong> El error de alineación de los obstáculos enseñó que en un juego con scroll lo correcto es que los objetos vivan en coordenadas de mundo y la pantalla solo sea una "ventana" que se desplaza. Mover los objetos por pantalla acumula errores.</p>
+<p><strong>b) Relación entre el terreno y el tamaño del personaje.</strong> Las curvas del terreno deben ser proporcionales al jugador: si el periodo de la onda es menor que el ancho del carro, el juego se vuelve injusto. Se eligieron periodos de mínimo el doble del ancho del vehículo.</p>
+<p><strong>c) Eventos táctiles.</strong> En móviles hay que usar preventDefault() y manejar touchstart/touchend para que los botones respondan igual que con mouse.</p>
+<p><strong>d) Separación de responsabilidades.</strong> Dividir HTML, CSS y JS hace el código más ordenado y fácil de corregir, tal como el patrón de separar estructura, presentación y comportamiento.</p>
+
+<footer>Bitácora de desarrollo · Travesía 4x4 – Médanos de Sechura · Tecnología y Desarrollo Web · 2026</footer>
+</div>
+</body>
+</html>

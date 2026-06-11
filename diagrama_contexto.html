@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Diagrama de Contexto – Travesía 4x4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d3d63;color:#222;padding:30px 14px;display:flex;justify-content:center}
+.doc{max-width:900px;width:100%;background:#fff;border-radius:14px;padding:34px 38px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+h1{font-size:1.5rem;color:#0d3d63;margin-bottom:4px}
+.meta{font-size:.85rem;color:#666;margin-bottom:18px}
+h2{font-size:1.05rem;color:#a8721e;margin:20px 0 8px}
+p,li{font-size:.92rem;line-height:1.6;color:#333}
+ul{margin-left:22px;margin-bottom:8px}
+.svgbox{background:#f6f9fc;border:1px solid #d5e2ee;border-radius:10px;padding:10px;margin:12px 0}
+svg{width:100%;height:auto;display:block}
+footer{margin-top:24px;border-top:1px solid #e2e2e2;padding-top:10px;font-size:.78rem;color:#999;text-align:center}
+@media(max-width:600px){.doc{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>🗺️ Diagrama de Contexto del Sistema</h1>
+<div class="meta">Proyecto: Travesía 4x4 – Médanos de Sechura · Tecnología y Desarrollo Web · Junio 2026</div>
+
+<p>El diagrama de contexto (nivel 0) muestra el sistema como una sola caja central y los actores externos que interactúan con él, junto con los flujos de información que entran y salen. El juego corre completamente en el navegador, no necesita servidor ni base de datos.</p>
+
+<div class="svgbox">
+<svg viewBox="0 0 860 480" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#456"/>
+    </marker>
+  </defs>
+
+  <!-- SISTEMA CENTRAL -->
+  <ellipse cx="430" cy="240" rx="170" ry="92" fill="#c8922b" stroke="#7a5010" stroke-width="3"/>
+  <text x="430" y="222" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff" font-family="sans-serif">SISTEMA:</text>
+  <text x="430" y="246" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff" font-family="sans-serif">Juego "Travesía 4x4"</text>
+  <text x="430" y="268" text-anchor="middle" font-size="12" fill="#fef3d0" font-family="sans-serif">(HTML5 + CSS3 + JS + Canvas)</text>
+
+  <!-- JUGADOR -->
+  <rect x="30" y="190" width="160" height="100" rx="8" fill="#1a6fa8" stroke="#0d3d63" stroke-width="2.5"/>
+  <text x="110" y="232" text-anchor="middle" font-size="30" font-family="sans-serif">🧑‍💻</text>
+  <text x="110" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff" font-family="sans-serif">JUGADOR</text>
+  <text x="110" y="278" text-anchor="middle" font-size="10.5" fill="#cfe6f7" font-family="sans-serif">(estudiante / usuario)</text>
+
+  <!-- NAVEGADOR -->
+  <rect x="670" y="60" width="170" height="92" rx="8" fill="#27ae60" stroke="#145a32" stroke-width="2.5"/>
+  <text x="755" y="96" text-anchor="middle" font-size="26" font-family="sans-serif">🌐</text>
+  <text x="755" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" font-family="sans-serif">NAVEGADOR WEB</text>
+  <text x="755" y="138" text-anchor="middle" font-size="10.5" fill="#dff5e8" font-family="sans-serif">(Chrome, Edge, Firefox)</text>
+
+  <!-- DISPOSITIVO -->
+  <rect x="670" y="330" width="170" height="92" rx="8" fill="#8e44ad" stroke="#5b2c6f" stroke-width="2.5"/>
+  <text x="755" y="366" text-anchor="middle" font-size="26" font-family="sans-serif">💻📱</text>
+  <text x="755" y="392" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" font-family="sans-serif">DISPOSITIVO</text>
+  <text x="755" y="408" text-anchor="middle" font-size="10.5" fill="#ead9f5" font-family="sans-serif">(PC con teclado / celular táctil)</text>
+
+  <!-- FLECHAS JUGADOR <-> SISTEMA -->
+  <line x1="190" y1="215" x2="262" y2="215" stroke="#456" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="226" y="204" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">acciones: saltar,</text>
+  <text x="226" y="190" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">tocar, arrastrar, gas</text>
+
+  <line x1="262" y1="266" x2="190" y2="266" stroke="#456" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="226" y="288" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">imágenes del juego,</text>
+  <text x="226" y="302" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">puntaje, vidas, datos curiosos</text>
+
+  <!-- FLECHAS SISTEMA <-> NAVEGADOR -->
+  <line x1="560" y1="180" x2="668" y2="128" stroke="#456" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="618" y="134" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">dibujo en Canvas,</text>
+  <text x="618" y="148" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">DOM y estilos</text>
+
+  <line x1="650" y1="160" x2="548" y2="206" stroke="#456" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="640" y="190" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">eventos, requestAnimationFrame</text>
+
+  <!-- FLECHAS SISTEMA <-> DISPOSITIVO -->
+  <line x1="560" y1="300" x2="668" y2="352" stroke="#456" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="600" y="350" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">salida visual</text>
+
+  <line x1="650" y1="320" x2="548" y2="276" stroke="#456" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="652" y="298" text-anchor="middle" font-size="10.5" fill="#234" font-family="sans-serif">entradas: teclado, mouse, táctil</text>
+
+  <!-- titulo -->
+  <text x="430" y="34" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d3d63" font-family="sans-serif">DIAGRAMA DE CONTEXTO (NIVEL 0) — JUEGO TRAVESÍA 4x4</text>
+  <text x="430" y="460" text-anchor="middle" font-size="11" fill="#789" font-family="sans-serif">El sistema no usa servidor, base de datos ni conexión a internet (solo carga inicial de fuentes web, opcional).</text>
+</svg>
+</div>
+
+<h2>Descripción de los elementos</h2>
+<ul>
+  <li><strong>Sistema (Juego Travesía 4x4):</strong> aplicación web de un solo cliente. Contiene la lógica de los dos niveles, el dibujo en Canvas, el HUD y las pantallas de menú.</li>
+  <li><strong>Jugador:</strong> actor principal. Envía acciones (saltar, tocar ruedas, arrastrar rampas, mantener el gas, pausar) y recibe la retroalimentación visual: puntaje, vidas, temperatura del motor, tiempo y datos educativos.</li>
+  <li><strong>Navegador web:</strong> entorno de ejecución. Interpreta el HTML/CSS/JS, expone la Canvas API, el DOM y los eventos, y entrega los frames con requestAnimationFrame.</li>
+  <li><strong>Dispositivo:</strong> hardware del usuario. Aporta las entradas físicas (teclado y mouse en PC, pantalla táctil en celular) y muestra la salida en pantalla.</li>
+</ul>
+
+<h2>Límites del sistema</h2>
+<p>Todo el procesamiento ocurre en el lado del cliente. No existen actores externos como servidores, APIs o bases de datos: el estado del juego (vidas, puntaje, fase) vive solo en memoria mientras la página está abierta.</p>
+
+<footer>Diagrama de contexto · Travesía 4x4 – Médanos de Sechura · 2026</footer>
+</div>
+</body>
+</html>

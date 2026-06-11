@@ -1,0 +1,74 @@
+DESCRIPCIÓN DEL JUEGO
+=====================
+Proyecto: Travesía 4x4 en los Médanos de Sechura (v3 - corregida)
+Asignatura: Tecnología y Desarrollo Web
+Estudiante: [Tu nombre completo aquí]
+Fecha: Junio 2026
+
+──────────────────────────────────────────────────
+¿DE QUÉ TRATA EL JUEGO?
+──────────────────────────────────────────────────
+
+NOMBRE DEL JUEGO: "Travesía 4x4 – Médanos de Sechura"
+
+TEMÁTICA:
+Juego educativo ambientado en los Médanos de Sechura, el desierto de
+arena más grande de Sudamérica, ubicado en Piura, Perú. El jugador
+maneja una camioneta 4x4 que recorre las dunas y luego debe rescatarla
+cuando queda atascada en la arena.
+
+CÓMO SE JUEGA (MECÁNICA):
+
+• Nivel 1 – "Travesía por los Médanos" (estilo runner):
+  La camioneta avanza sola subiendo y bajando las dunas. El jugador
+  presiona ESPACIO (o el botón ⬆ SALTAR en pantalla) para saltar
+  sobre 3 tipos de obstáculos: 🪨 Roca, 🌵 Cactus, 🦎 Lagarto.
+  La temperatura del motor sube sola por el calor del desierto; si
+  llega al 100% se pierde una vida. El jugador tiene 3 vidas y gana
+  +15 puntos por cada obstáculo esquivado.
+  Meta: sobrevivir 2 minutos con al menos 1 vida.
+
+• Nivel 2 – "¡Camioneta Atascada!" (3 fases):
+  La camioneta quedó enterrada en la arena. Se tienen 3 intentos.
+  - Fase 1: tocar las 4 ruedas (5 toques cada una) para soltar la
+    arena, antes de 30 segundos.
+  - Fase 2: arrastrar las 4 rampas hasta el círculo punteado de cada
+    rueda, antes de 28 segundos.
+  - Fase 3: mantener presionado el botón ⛽ GAS hasta llenar la barra
+    al 100% y escapar (si se suelta, la barra baja).
+
+OBJETIVO EDUCATIVO:
+Enseñar sobre la geografía y fauna de Piura. Al terminar cada nivel
+aparece un dato curioso sobre los Médanos de Sechura (sus dunas de
+100 m, el zorro de Sechura, el lagarto de los médanos, etc.).
+
+CORRECCIONES DE ESTA VERSIÓN (v3):
+- Los obstáculos ahora quedan fijos en su duna (coordenadas de mundo)
+  y se apoyan exactamente sobre la cresta de la arena, antes
+  flotaban o se hundían un poco.
+- Las dunas son más anchas y suaves: la onda más corta del terreno
+  mide ~224 px, más del doble del ancho del carro (90 px). Antes
+  había curvas de ~74 px, más angostas que el propio carro.
+- Separación mínima entre obstáculos para que siempre se pueda
+  aterrizar y volver a saltar.
+- Nivel 2: la pausa ahora detiene de verdad la animación y la barra
+  de gas, el HUD muestra la fase y el tiempo por separado, hay una
+  barra de tiempo visible en pantalla y las ruedas giran al acelerar.
+
+TECNOLOGÍAS: HTML5, CSS3, JavaScript vanilla, Canvas API.
+Sin librerías ni dependencias externas.
+
+ESTRUCTURA DE ARCHIVOS (separados como pidió el profesor):
+  - index.html             → estructura del juego (HTML)
+  - css/estilos.css        → estilos (CSS)
+  - js/juego.js            → lógica del juego (JavaScript)
+  - descripcion_juego.txt  → este archivo
+  - bitacora.html          → bitácora de desarrollo
+  - diagrama_contexto.html → diagrama de contexto del sistema
+  - glosario.html          → glosario de términos
+  - mini_manual.html       → mini manual básico del jugador
+  - assets/                → carpeta para imágenes/audio personalizados
+
+CÓMO EJECUTAR:
+Abrir index.html en cualquier navegador moderno (Chrome, Edge,
+Firefox). Funciona en PC (teclado y mouse) y en celular (táctil).

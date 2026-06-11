@@ -1,0 +1,26 @@
+CARPETA DE SONIDOS – assets/sonidos/
+=====================================
+
+Los sonidos del juego se generan automáticamente con la Web Audio API
+(ver js/sonidos.js). No necesitas ningún archivo aquí para que el
+juego funcione.
+
+Si quieres REEMPLAZAR un sonido por un archivo .mp3 real, colócalo
+aquí con el nombre indicado y descomenta el bloque "DESDE ARCHIVO"
+en js/sonidos.js.
+
+ARCHIVOS OPCIONALES:
+  fondo.mp3      → Música ambiental de fondo (loop)
+                   Sugerencias: viento del desierto de Sechura,
+                   marinera norteña instrumental, tondero piurano.
+                   Buscar en: freesound.org, pixabay.com/music
+
+  salto.mp3      → Sonido al saltar la camioneta
+  choque.mp3     → Sonido al chocar con obstáculo o fundir motor
+  agua.mp3       → Sonido al recoger el bidón de agua 💧
+  rampa.mp3      → Sonido al colocar una rampa correctamente
+  victoria.mp3   → Jingle de victoria al ganar
+  derrota.mp3    → Jingle de derrota al perder
+
+FORMATOS ACEPTADOS: .mp3, .ogg, .wav (preferir .mp3 para compatibilidad)
+TAMAÑO RECOMENDADO: fondo.mp3 < 3 MB · efectos < 200 KB c/u

@@ -1,0 +1,1 @@
+Carpeta para imagenes y audio personalizados del juego (opcional).
